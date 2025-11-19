@@ -5,12 +5,14 @@ A modern, responsive web application for managing personal notes and to-do lists
 ## Features
 
 ### 📝 Notes Management
+
 - Create, read, update, and delete notes
 - Rich text content support
 - Timestamps for creation and modification
 - Search and organize notes easily
 
 ### ✅ Todo Management
+
 - Create and manage todo items
 - Priority levels (High, Medium, Low)
 - Mark todos as complete/incomplete
@@ -18,6 +20,7 @@ A modern, responsive web application for managing personal notes and to-do lists
 - Delete completed or unwanted todos
 
 ### 🎨 User Interface
+
 - Responsive Bootstrap design
 - Modern, clean interface
 - Mobile-friendly layout
@@ -58,33 +61,38 @@ test-app/
 ## Installation & Setup
 
 ### Prerequisites
+
 - Python 3.8 or higher
 - pip (Python package installer)
 
 ### Installation Steps
 
 1. **Clone or download the project**
+
    ```bash
    cd test-app
    ```
 
 2. **Create and activate virtual environment**
+
    ```bash
    python -m venv .venv
-   
+
    # On macOS/Linux:
    source .venv/bin/activate
-   
+
    # On Windows:
    .venv\Scripts\activate
    ```
 
 3. **Install dependencies**
+
    ```bash
    pip install -r requirements.txt
    ```
 
 4. **Run the application**
+
    ```bash
    python app.py
    ```
@@ -97,17 +105,20 @@ test-app/
 ## Usage
 
 ### Dashboard
+
 - View recent notes and pending todos
 - Quick access to create new notes and todos
 - Statistics overview
 
 ### Notes
+
 - **Create**: Click "New Note" to create a note with title and content
 - **View**: Click on any note to view its full content
 - **Edit**: Use the edit button to modify existing notes
 - **Delete**: Remove notes you no longer need
 
 ### Todos
+
 - **Create**: Add new todos with descriptions and priority levels
 - **Complete**: Mark todos as complete when finished
 - **Filter**: View all, pending, or completed todos
@@ -123,6 +134,7 @@ The application also provides REST API endpoints:
 ## Database Schema
 
 ### Notes Table
+
 - `id` (Primary Key)
 - `title` (String, 200 chars)
 - `content` (Text)
@@ -130,6 +142,7 @@ The application also provides REST API endpoints:
 - `updated_at` (DateTime)
 
 ### Todos Table
+
 - `id` (Primary Key)
 - `task` (String, 500 chars)
 - `completed` (Boolean)
@@ -140,12 +153,15 @@ The application also provides REST API endpoints:
 ## Development
 
 ### Running in Debug Mode
+
 The application runs in debug mode by default, which provides:
+
 - Auto-reload on code changes
 - Detailed error messages
 - Interactive debugger
 
 ### Customization
+
 - Modify `static/css/style.css` for custom styling
 - Edit templates in `templates/` directory for UI changes
 - Add new routes in `app.py` for additional functionality
@@ -175,6 +191,7 @@ This project is open source and available under the MIT License.
 ## Support
 
 If you encounter any issues or have questions:
+
 1. Check the console output for error messages
 2. Ensure all dependencies are installed correctly
 3. Verify Python version compatibility
