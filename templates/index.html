@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - My Notes App{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="display-4">Dashboard</h1>
+            <div>
+                <a href="{{ url_for('create_note') }}" class="btn btn-primary me-2">
+                    <i class="fas fa-plus"></i> New Note
+                </a>
+                <a href="{{ url_for('create_todo') }}" class="btn btn-success">
+                    <i class="fas fa-plus"></i> New Todo
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Recent Notes -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-file-alt text-primary"></i> Recent Notes
+                </h5>
+                <a href="{{ url_for('notes') }}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+                {% if recent_notes %}
+                    {% for note in recent_notes %}
+                    <div class="border-bottom pb-2 mb-2">
+                        <h6 class="mb-1">
+                            <a href="{{ url_for('view_note', note_id=note.id) }}" class="text-decoration-none">
+                                {{ note.title }}
+                            </a>
+                        </h6>
+                        <p class="text-muted small mb-1">{{ note.content[:100] }}...</p>
+                        <small class="text-muted">{{ note.created_at.strftime('%B %d, %Y at %I:%M %p') }}</small>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted text-center py-3">
+                        <i class="fas fa-file-alt fa-3x mb-3 d-block text-light"></i>
+                        No notes yet. <a href="{{ url_for('create_note') }}">Create your first note</a>!
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Todos -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-tasks text-success"></i> Pending Todos
+                </h5>
+                <a href="{{ url_for('todos') }}" class="btn btn-sm btn-outline-success">View All</a>
+            </div>
+            <div class="card-body">
+                {% if pending_todos %}
+                    {% for todo in pending_todos %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                        <div class="flex-grow-1">
+                            <span class="badge bg-{{ 'danger' if todo.priority == 'high' else 'warning' if todo.priority == 'medium' else 'secondary' }} me-2">
+                                {{ todo.priority.title() }}
+                            </span>
+                            {{ todo.task }}
+                            <br>
+                            <small class="text-muted">{{ todo.created_at.strftime('%B %d, %Y') }}</small>
+                        </div>
+                        <form method="POST" action="{{ url_for('toggle_todo', todo_id=todo.id) }}" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </form>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted text-center py-3">
+                        <i class="fas fa-tasks fa-3x mb-3 d-block text-light"></i>
+                        No pending todos. <a href="{{ url_for('create_todo') }}">Add a new task</a>!
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Row -->
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-file-alt fa-2x mb-2"></i>
+                <h3>{{ recent_notes|length }}</h3>
+                <p class="mb-0">Recent Notes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark">
+            <div class="card-body text-center">
+                <i class="fas fa-clock fa-2x mb-2"></i>
+                <h3>{{ pending_todos|length }}</h3>
+                <p class="mb-0">Pending Tasks</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-check-circle fa-2x mb-2"></i>
+                <h3>0</h3>
+                <p class="mb-0">Completed Today</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
